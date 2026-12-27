@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa's Wishlist | North Pole</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="snow-container" id="snow-container"></div>
+
+    <header class="navbar">
+        <div class="brand">
+            <span class="brand-icon">🎅</span>
+            <div>
+                <h1>North Pole</h1>
+                <p>Santa's Wishlist Studio</p>
+            </div>
+        </div>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            Christmas Spirit: Active
+        </div>
+        <div class="music-player">
+        <audio id="christmas-music" loop>
+            <source src="assets/music/Christmas%20Quiz%20Wonderland.mp3" type="audio/mpeg">
+        </audio>
+        <button id="music-toggle" aria-label="Play Christmas music">♫</button>
+        <span id="music-label">Christmas Music</span>
+     </div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">✦ THE MOST WONDERFUL TIME OF THE YEAR ✦</span>
+
+                <h2>Your Christmas,<br>
+                    <span>Your Wishlist.</span>
+                </h2>
+
+                <p>
+                    Dear Christmas dreamer, it's time to make your wishes known.
+                    Add your favourite gifts and let Santa take care of the magic.
+                </p>
+
+                <button class="primary-btn" onclick="scrollToWishlist()">
+                    Create My Wishlist <span>→</span>
+                </button>
+            </div>
+
+            <div class="hero-decoration">
+                <div class="glow"></div>
+                <div class="hero-gift">🎁</div>
+                <span class="sparkle sparkle-one">✦</span>
+                <span class="sparkle sparkle-two">✧</span>
+                <span class="sparkle sparkle-three">✦</span>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>🎁</span>
+                <div>
+                    <p>Total Gifts</p>
+                    <h3 id="total-gifts">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span>⭐</span>
+                <div>
+                    <p>Most Wanted</p>
+                    <h3 id="most-wanted">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span>💰</span>
+                <div>
+                    <p>Total Budget</p>
+                    <h3 id="total-budget">₹0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <span>🎄</span>
+                <div>
+                    <p>Christmas Spirit</p>
+                    <h3>100%</h3>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="wishlist-section" id="wishlist">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
+                    <h2>My Wishlist <span>♡</span></h2>
+                    <p>Every great Christmas starts with a little wish.</p>
+                </div>
+
+                <button class="add-btn" id="add-gift-btn">
+                    + Add a Gift
+                </button>
+            </div>
+
+            <div class="wishlist-toolbar">
+
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Search your wishlist..."
+                >
+
+                <select id="category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="gaming">Gaming</option>
+                    <option value="fashion">Fashion</option>
+                    <option value="books">Books</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <select id="sort-select">
+                    <option value="default">Sort By</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="priority">Priority</option>
+                    <option value="name">Alphabetical</option>
+                </select>
+
+            </div>
+
+            <div class="gift-grid" id="gift-grid">
+
+                <div class="empty-state">
+                    <div>🎁</div>
+                    <h3>Your wishlist is waiting!</h3>
+                    <p>Add your first Christmas wish to get started.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="santa-section">
+
+            <div class="santa-card">
+                <div class="santa-icon">🎅</div>
+
+                <div>
+                    <span class="eyebrow">A MESSAGE FROM THE NORTH POLE</span>
+                    <h2>Have you been nice this year?</h2>
+                    <p>Santa is keeping an eye on all the good deeds!</p>
+                </div>
+
+                <div class="nice-meter">
+                    <div class="meter-track">
+                        <div class="meter-fill" id="nice-meter-fill"></div>
+                    </div>
+                    <span id="nice-meter-text">100% Nice</span>
+                    <button id="send-to-santa-btn" class="send-santa-btn">
+                      🎅 Send My Wishlist to Santa
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Made with ♡ and a little Christmas magic.</p>
+        <span>© 2026 North Pole Wishlist Studio</span>
+    </footer>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+     <script src="script.js"></script>
+</body>
+</html>
